@@ -85,8 +85,9 @@ o bilansie. Ruch jest po to, żeby osada wyglądała na żywą.
 **11. Nie projektuj pod rzadkie przypadki, o które nikt nie prosił.**
 Kod obsługuje to, co gra robi dziś. Bez zabezpieczeń na „a gdyby kiedyś…”,
 bez parametrów na zapas i bez obsługi stanów, do których symulacja nie
-dochodzi. Prawdziwe błędy poprawiamy, a zgłoszenia reviewera z niskim
-iloczynem częstości i wagi trafiają na listę odłożonych, nie do kodu.
+dochodzi. Prawdziwe błędy poprawiamy, także rzadkie, jeśli są poważne (np. utrata
+zapisu gry). Zgłoszenia reviewera mało prawdopodobne i mało szkodliwe trafiają na
+listę odłożonych, nie do kodu.
 
 ---
 
