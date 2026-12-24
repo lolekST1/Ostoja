@@ -841,7 +841,7 @@ table.bilans .rosnie {
   position: fixed;
   inset: 0;
   z-index: 10;
-  overflow-y: auto;
+  overflow: hidden auto;
   padding: 24px 16px;
   background: rgb(18 14 20 / 0.72);
 }
