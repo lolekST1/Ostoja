@@ -27,6 +27,11 @@
       "zakonczenia": {
         "ludna": 75,
         "borKrotnosc": 1.12
+      },
+      "woz": {
+        "cel": "do Borowej Głuszy",
+        "ruszyl": "Wóz ruszył przodem do Borowej Głuszy. Ci, którzy pojechali, postawią tam chatę i będą na was czekać.",
+        "czekaja": "Wóz z Wierzbnicy dotarł tu przed wami."
       }
     },
     {
@@ -62,6 +67,11 @@
       "zakonczenia": {
         "ludna": 63,
         "borKrotnosc": 0.864
+      },
+      "woz": {
+        "cel": "do Jezierzyska",
+        "ruszyl": "Wóz ruszył przodem do Jezierzyska. Ci, którzy pojechali, postawią tam chatę i będą na was czekać.",
+        "czekaja": "Wóz z Borowej Głuszy dotarł tu przed wami."
       }
     },
     {
@@ -96,8 +106,13 @@
         "ziemiaPlam": 5
       },
       "zakonczenia": {
-        "ludna": 74,
+        "ludna": 73,
         "borKrotnosc": 2.1
+      },
+      "woz": {
+        "cel": "do Złotych Łanów",
+        "ruszyl": "Wóz ruszył przodem do Złotych Łanów. Ci, którzy pojechali, postawią tam chatę i będą na was czekać.",
+        "czekaja": "Wóz z Jezierzyska dotarł tu przed wami."
       }
     },
     {
@@ -138,6 +153,11 @@
       "zakonczenia": {
         "ludna": 74,
         "borKrotnosc": 1.8
+      },
+      "woz": {
+        "cel": "do Kamieńca",
+        "ruszyl": "Wóz ruszył przodem do Kamieńca. Ci, którzy pojechali, postawią tam chatę i będą na was czekać.",
+        "czekaja": "Wóz ze Złotych Łanów dotarł tu przed wami."
       }
     },
     {
@@ -191,7 +211,7 @@
         }
       },
       "zakonczenia": {
-        "ludna": 71,
+        "ludna": 68,
         "borKrotnosc": 1.5
       }
     }

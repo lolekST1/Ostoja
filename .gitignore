@@ -3,3 +3,5 @@ dist/
 .vercel/
 *.local
 .DS_Store
+# Claude Code: lokalne zgody na polecenia, moga zawierac sekrety
+.claude/settings.local.json

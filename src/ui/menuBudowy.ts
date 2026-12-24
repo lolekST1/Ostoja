@@ -19,19 +19,8 @@ import {
   nastepnyStopien,
   stopienOsady,
 } from "../sim/stopnie.ts";
-
-const NAZWY_SUROWCOW: Record<Surowiec, string> = {
-  drewno: "drewno",
-  deska: "deski",
-  glina: "glina",
-  cegla: "cegły",
-  zboze: "zboże",
-  maka: "mąka",
-  jagody: "jagody",
-  ryba: "ryby",
-  chleb: "chleb",
-  opowiesc: "opowieści",
-};
+import { NAZWY_SUROWCOW, ikona, miniatura } from "./ikony.ts";
+import { podmien } from "./podmien.ts";
 
 /**
  * Jedno zdanie na budynek: co robi i czego potrzebuje, żeby robić. Dziecko ma
@@ -44,12 +33,12 @@ const PO_CO: Record<TypBudynku, string> = {
   kapliczka: "Miska dla domowika. Póki stoi i w spiżarni jest jedzenie, przestaje podbierać z magazynu.",
   lesniczowka: "Ścina drzewa w swoim kręgu. Postaw ją w lesie, nie obok lasu.",
   gajowka: "Sadzi drzewa w swoim kręgu. Jedna równoważy dwie leśniczówki.",
-  zbieracze: "Jagody z lasu. Jedzenie jest ceną nowego osadnika — i niczego więcej.",
+  zbieracze: "Jagody z lasu. Jedzenie jest ceną nowego osadnika i niczego więcej.",
   tartak: "Przeciera drewno na deski. Bez desek nie ruszy nic murowanego.",
   glinianka: "Kopie glinę ze złoża w kręgu. Złoże się wyczerpuje.",
   cegielnia: "Wypala cegły z gliny i drewna. Cegły idą na młyn, piekarnię i chatę bajarza.",
   pole: "Zboże raz w roku, w żniwa. Poza jesienią rolnik chodzi na budowy.",
-  mlyn: "Mieli zboże na mąkę. Nad rzeką miele szybciej — ale nie znosi cegielni w sąsiedztwie.",
+  mlyn: "Mieli zboże na mąkę. Nad rzeką miele szybciej, ale nie znosi cegielni w sąsiedztwie.",
   piekarnia: "Piecze chleb z mąki i drewna. Sześć razy więcej jedzenia niż z tego samego pola.",
   bajarz: "Zamienia chleb w opowieści, a opowieści w ulepszenia. Przy nim osadzie raźniej.",
 };
@@ -62,8 +51,8 @@ export interface Menu {
 
 function opisKosztu(dane: Dane, typ: TypBudynku): string {
   return Object.entries(dane.budynki[typ].koszt)
-    .map(([s, ile]) => `${ile} ${NAZWY_SUROWCOW[s as Surowiec]}`)
-    .join(" + ");
+    .map(([s, ile]) => `<span title="${NAZWY_SUROWCOW[s as Surowiec]}">${ile} ${ikona(s as Surowiec)}</span>`)
+    .join("");
 }
 
 /**
@@ -111,8 +100,8 @@ export function utworzMenuBudowy(
 
     const guzik = document.createElement("button");
     guzik.className = "budynek";
-    guzik.title = PO_CO[typ];
     guzik.innerHTML =
+      miniatura(dane, typ) +
       `<span class="naglowek">` +
       `<span class="nazwa">${def.nazwa}</span>` +
       `<span class="ile"></span>` +
@@ -138,13 +127,16 @@ export function utworzMenuBudowy(
   return {
     odswiez(stan, wybrany) {
       const stopien = stopienOsady(stan);
-      naglowek.textContent = `Budowa — ${NAZWY_STOPNI[stopien]}`;
+      podmien(naglowek, `Budowa: ${NAZWY_STOPNI[stopien]}`);
 
       const dalej = nastepnyStopien(stan);
       const brakiStopnia = czegoBrakujeDoNastepnego(stan);
-      doNastepnego.textContent = dalej
-        ? `Do stopnia ${NAZWY_STOPNI[dalej]}: ${brakiStopnia.join(", ")}.`
-        : "Najwyższy stopień osady.";
+      podmien(
+        doNastepnego,
+        dalej
+          ? `Do stopnia ${NAZWY_STOPNI[dalej]}: ${brakiStopnia.join(", ")}.`
+          : "Najwyższy stopień osady.",
+      );
 
       for (const [typ, { guzik, brak, ile }] of guziki) {
         // Zamknięty stopniem to co innego niż „nie stać": pierwsze mówi
@@ -154,19 +146,22 @@ export function utworzMenuBudowy(
         guzik.disabled = !mozna;
         guzik.classList.toggle("wybrany", wybrany === typ);
         guzik.classList.toggle("zamkniety", !odblokowany);
-        brak.textContent = !odblokowany
-          ? `dopiero na stopniu ${NAZWY_STOPNI[dane.budynki[typ].stopien]}`
-          : mozna
-            ? ""
-            : `brakuje: ${brakujeNa(stan, dane, typ)
-                .map((s) => NAZWY_SUROWCOW[s])
-                .join(", ")}`;
+        podmien(
+          brak,
+          !odblokowany
+            ? `dopiero na stopniu ${NAZWY_STOPNI[dane.budynki[typ].stopien]}`
+            : mozna
+              ? ""
+              : `brakuje: ${brakujeNa(stan, dane, typ)
+                  .map((s) => NAZWY_SUROWCOW[s])
+                  .join(", ")}`,
+        );
 
         // Liczba przy nazwie zamiast liczenia budynków wzrokiem po mapie.
         // Zero zostaje widoczne — „czego jeszcze w ogóle nie mam" to
         // najważniejsza rzecz, jaką ta lista może powiedzieć.
         const { stoi, buduje } = ileJuz(stan, typ);
-        ile.textContent = buduje > 0 ? `${stoi} +${buduje}` : `${stoi}`;
+        podmien(ile, buduje > 0 ? `${stoi} +${buduje}` : `${stoi}`);
         ile.classList.toggle("zero", stoi === 0 && buduje === 0);
         ile.classList.toggle("w-budowie", buduje > 0);
         ile.title =

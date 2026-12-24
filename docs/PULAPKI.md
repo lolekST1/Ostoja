@@ -92,15 +92,30 @@ Wszystkie znalezione symulacją, nie zgadywaniem. Nie przywracaj ich.
   przeprowadza ich nią jednostajnie przez cały dzień. Dociąganie wykładnicze do
   punktu docelowego, które tu kiedyś było, hamuje przed celem i nigdy go nie dobija
   (stąd skok co tick), a do tego przecina rzeki i skały na wylot.
-- **Kafelek ma 32 px, bo rysunek ma 64.** Było 16 przy przybliżeniu kamery ×2 —
-  na ekranie to samo, ale grafika zbita do 16 i rozciągnięta z powrotem gubi
-  połowę kresek. `pixelArt` jest wyłączony: arkusz Kenneya to rysunek
-  wektorowy, nie pixel-art, i przy NEAREST wygląda gorzej, nie lepiej.
-- **Teren rysuj wsadowo.** `RenderTexture.draw()` po jednym kafelku zamyka
-  partię i czeka na kartę graficzną; przy 1600 kafelkach i przerysowaniu za
-  każdym ściętym drzewem przeglądarka krztusi się ostrzeżeniami „GPU stall due
-  to ReadPixels". `beginDraw()` / `batchDraw()` / `endDraw()` robi to jedną
-  partią.
+- **Kafelek ma 32 px, a rysunek trzy razy tyle.** Mapa liczy się w kafelkach po
+  32 px, rysunki powstają w potrójnej wielkości i karta zmniejsza je z mipmapami.
+  Rysunek w skali jeden do jednego rozmywał się po przybliżeniu, a duży bez
+  mipmap migotał po oddaleniu.
+- **Teren maluje shader, a nie tysiąc sześćset kafelków.** Pełne przerysowanie za
+  każdym ściętym drzewem dawało klatki po pół sekundy. Teraz ziemia to jeden
+  prostokąt, a drzewo i skała zmieniają się tylko na kafelku z nowym podpisem.
+  Gdy dokładasz coś, co widać na kafelku, dopisz to do podpisu, bo inaczej
+  obrazek zostanie stary.
+- **W ukrytej karcie kamera nie zna swojego położenia.** Phaser liczy macierz
+  kamery przy rysowaniu klatki, a ukryta karta klatek nie rysuje. Kliknięcie
+  wysłane skryptem zaraz po starcie trafia wtedy obok. To pułapka testów, nie
+  błąd gry: przed kliknięciem zrób zrzut ekranu, bo on wymusza klatkę.
+- **Święto musi dawać opowieści, inaczej zmniejsza osadę.** Samo zadowolenie nie
+  zwracało jedzenia wydanego na poczęstunek i świętująca osada kończyła mniejsza
+  od tej, która święta pomijała. Dwie opowieści na święto prawie wyrównały wynik
+  (tabela w `POMIARY.md`), więc święto daje humor i ulepszenia, a nie ludność.
+- **Ekran między mapami nie może zostawiać starego zapisu.** Kampania przesuwała
+  się od razu, a autozapis trzymał jeszcze osadę z poprzedniego miejsca. Kto
+  odświeżył stronę na wprowadzeniu, przeskakiwał całą mapę. Nowa osada kasuje
+  więc stary zapis, zanim cokolwiek pokaże.
+- **Id budynku sprawdzaj w stanie gry, nie licznikiem w `main.ts`.** Licznik
+  zeruje się po odświeżeniu, a dzień w grze nie, więc dwa budynki dostawały to
+  samo id i drugi plac nie ruszał nigdy.
 - **Drzwi budynku są u dołu bryły, nie w lewym górnym rogu.** Odkąd budynki są
   rysunkami, wejście jest na obrazku od frontu — ludzie zbierający się przy
   rogu stali dosłownie na dachu. Zmiana dotyka `stoiPrzy` i `obecniNaBudowie`,

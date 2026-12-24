@@ -91,7 +91,7 @@ export function utworzSamouczek(
     } else {
       const czekam = document.createElement("span");
       czekam.className = "czekam";
-      czekam.textContent = "↑ zrób to na mapie, a pójdę dalej sam";
+      czekam.textContent = "Zrób to w grze, a pójdę dalej sam.";
       guziki.append(czekam);
     }
 

@@ -22,6 +22,7 @@ import type {
   Surowiec,
   Teren,
   TypBudynku,
+  Wyprawiony,
 } from "./typy.ts";
 import {
   DNI_W_ROKU,
@@ -58,6 +59,8 @@ export interface PoczatekWKrainie {
   miejsce?: string;
   umiejetnosci?: TypBudynku[];
   kodeks?: string[];
+  /** Ludzie z wozów, którzy przyjechali tu przodem (`woz.ts`). */
+  wyprawieni?: Wyprawiony[];
 }
 
 export function nowaGra(
@@ -92,6 +95,8 @@ export function nowaGra(
     zapasyNaZime: false,
     zimyZZapasami: 0,
     wyprawy: [],
+    swieto: null,
+    wyprawieni: [],
     ulepszenia: [],
     duchy: {
       wycieteDrzewa: new Array(DNI_W_ROKU).fill(0),
@@ -120,8 +125,15 @@ export function nowaGra(
     stan.pula[surowiec as Surowiec] = ile;
   }
 
+  // Kto przyjechał wozem, ma już dach: bez niego nowa osada zaczynałaby z pełnymi
+  // chatami i pierwszy osadnik nie miałby gdzie zamieszkać.
+  const przybyli = wKrainie.wyprawieni ?? [];
+  const chatyZWozow = new Array<TypBudynku>(
+    Math.ceil(przybyli.length / (dane.budynki.chata.mieszkancow ?? 1)),
+  ).fill("chata");
+
   let nr = 0;
-  for (const typ of dane.stale.start.budynki) {
+  for (const typ of [...dane.stale.start.budynki, ...chatyZWozow]) {
     const def = dane.budynki[typ];
     const rog = wolneMiejsce(mapa, srodek, def.szerokosc, def.wysokosc);
     if (!rog) continue;
@@ -135,6 +147,12 @@ export function nowaGra(
     zakwateruj(stan, dane, m, srodek);
     stan.mieszkancy.push(m);
   }
+
+  przybyli.forEach(({ imie, wiek }, i) => {
+    const m = { ...nowyMieszkaniec(`os_w_${i}`, los, wiek), imie };
+    zakwateruj(stan, dane, m, srodek);
+    stan.mieszkancy.push(m);
+  });
 
   stan.zadowolenie = skladnikiZadowolenia(stan, dane).cel;
   // Migawka boru z pierwszego dnia — po budynkach startowych, bo polana pod
@@ -326,6 +344,12 @@ const MIGRACJE: Record<number, (surowy: Record<string, unknown>) => Record<strin
       umiejetnosci: Array.isArray(surowy.umiejetnosci) ? surowy.umiejetnosci : [],
       wersja: 7,
     };
+  },
+
+  // 7 -> 8: doszły święta pór roku i wóz osadników. Stara osada żadnego święta
+  // nie obchodziła i nikogo przodem nie wysłała.
+  7(surowy) {
+    return { ...surowy, swieto: null, wyprawieni: [], wersja: 8 };
   },
 };
 

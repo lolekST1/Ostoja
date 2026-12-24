@@ -25,6 +25,7 @@ import {
 } from "./typy.ts";
 import type { Dane } from "./budynki.ts";
 import { globalna, pole } from "./budynki.ts";
+import { trwajaceSwieto } from "./swieta.ts";
 
 export const WIEK_DOROSLOSCI = 16;
 
@@ -253,6 +254,10 @@ export function skladnikiZadowolenia(
   }
   if (stan.budynki.some((b) => b.typ === "bajarz" && b.wybudowany)) {
     skladniki.push({ powod: "bajarz opowiada", ile: s.bajarz });
+  }
+  const swieto = trwajaceSwieto(stan, dane);
+  if (swieto) {
+    skladniki.push({ powod: swieto.nazwa, ile: swieto.zadowolenie });
   }
   if (stan.duchy.leszyBlokuje) {
     skladniki.push({ powod: "leszy się gniewa", ile: s.gniewDucha });

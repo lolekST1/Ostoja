@@ -43,6 +43,8 @@ import {
   umiejetnosciNa,
   zakonczeniaMiejsca,
 } from "../src/sim/kraina.ts";
+import { urzadzSwieto } from "../src/sim/swieta.ts";
+import { wyprawWoz } from "../src/sim/woz.ts";
 import { utworzMiary } from "./miary.ts";
 
 const KORZEN = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,6 +53,7 @@ const wczytaj = (p: string) => JSON.parse(readFileSync(join(KORZEN, p), "utf8"))
 const dane: Dane & { wyprawy: DefinicjaWyprawy[] } = {
   budynki: wczytaj("dane/budynki.json"),
   ulepszenia: wczytaj("dane/ulepszenia.json"),
+  swieta: wczytaj("dane/swieta.json"),
   stale: wczytaj("dane/stale.json"),
   wyprawy: wczytaj("dane/wyprawy.json"),
 };
@@ -67,6 +70,12 @@ const DZIENNIK = process.argv.includes("dziennik");
 const BEZ_ZAPASOW = process.argv.includes("bezzapasow");
 /** Gracz, który nigdzie nikogo nie wysyła — do zmierzenia, ile dają wyprawy. */
 const BEZ_WYPRAW = process.argv.includes("bezwypraw");
+/** Gracz, który nie obchodzi świąt: do zmierzenia, czy święto coś daje. */
+const BEZ_SWIAT = process.argv.includes("bezswiat");
+/** Gracz, który wysyła wozy, gdy tylko może: do zmierzenia, ile to kosztuje. */
+const WOZY = process.argv.includes("wozy");
+/** Osada, na którą czekają ludzie z tylu wozów: „woz1”, „woz2”. */
+const PRZYJECHALO = process.argv.includes("woz2") ? 2 : process.argv.includes("woz1") ? 1 : 0;
 
 /**
  * Które miejsce krainy mierzymy. Pięć terenów to pięć różnych gospodarek —
@@ -91,6 +100,10 @@ dane.stale.zakonczenia = zakonczeniaMiejsca(dane.stale.zakonczenia, miejsce);
 const stan = nowaGra(dane, konfigMapy, ZIARNO, {
   miejsce: MIEJSCE,
   umiejetnosci: umiejetnosciNa(kraina, MIEJSCE),
+  wyprawieni: Array.from({ length: PRZYJECHALO * dane.stale.woz.ludzi }, () => ({
+    imie: "Jagna",
+    wiek: 22,
+  })),
 });
 const los = utworzLos(stan.ziarno);
 const swiat = swiatMapy(() => stan, dane);
@@ -389,6 +402,14 @@ function odlozZapasy(): void {
   zrobZapasy(stan, dane);
 }
 
+let urzadzonychSwiat = 0;
+
+/** Święto, gdy jest po co: wieść jeszcze idzie, a w chacie czeka wolne miejsce. */
+function urzadzajSwieta(): void {
+  if (BEZ_SWIAT || stan.wiesc >= 1 || wolneMiejscaWChatach(stan, dane) <= 0) return;
+  if (urzadzSwieto(stan, dane)) urzadzonychSwiat++;
+}
+
 let nrWyprawy = 0;
 let wyslanychWypraw = 0;
 
@@ -515,6 +536,8 @@ console.log(
 
 for (let dzien = 0; dzien < LATA * DNI_W_ROKU; dzien++) {
   odlozZapasy();
+  urzadzajSwieta();
+  if (WOZY) wyprawWoz(stan, dane);
   wyslijWyprawy();
   buduj();
   kupUlepszenia();
@@ -578,6 +601,7 @@ console.log(`przyszło osadników: ${przybylo}`);
 console.log(`zadowolenie na koniec: ${Math.round(stan.zadowolenie)}`);
 console.log(`zim przezimowanych z zapasami: ${zimZZapasami} z ${LATA}`);
 console.log(`wypraw wysłanych: ${wyslanychWypraw}`);
+console.log(`świąt urządzonych: ${urzadzonychSwiat}, ludzi wysłanych wozami: ${stan.wyprawieni.length}`);
 console.log(
   `dni z budynkiem bez zasobu w kręgu: ${dniBezZasobu}` +
     (Object.keys(bezZasobuWg).length > 0

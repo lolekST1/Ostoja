@@ -14,7 +14,8 @@ src/
   sim/          czysty TypeScript symulacji, bez Phasera
                 typy.ts tick.ts budynki.ts budowa.ts ludzie.ts swiat.ts
                 los.ts mapa.ts szukanie.ts stan.ts
-  render/       scenaGry.ts — mapa, budynki i ludzie na canvasie
+  dzwieki.ts    dzwieki liczone w przegladarce
+  render/       scenaGry.ts i rysunki malowane w kodzie, teren.ts to shader
   ui/           pasek.ts menuBudowy.ts panel.ts korki.ts kodeks.ts — interfejs w DOM
 dane/           liczby balansowe: budynki.json ulepszenia.json stale.json mapa.json
                 tresc: kodeks.json
@@ -57,7 +58,9 @@ do magazynu. Prawy przycisk albo Escape odklada budynek, spacja zatrzymuje czas,
 przyciski 1×/2×/4× zmieniaja tempo. Klikniecie w budynek pokazuje, ilu ludzi
 w nim pracuje i co go blokuje; klikniecie w pusty kafelek — droge z osady
 liczona przez A*. Przeciagniecie przesuwa mape, kolko przybliza, strzalki tez
-dzialaja. `?ziarno=42` w adresie zmienia mape.
+dzialaja. `?ziarno=42` w adresie otwiera osade probna na innej mapie; nie rusza
+ona zapisanej gry. Na tablecie pierwsze dotkniecie pokazuje podglad budynku,
+a drugie go stawia.
 
 ## Balansowanie
 
@@ -107,4 +110,5 @@ npm run zapis -- 1234         # [ziarno]
 
 Sprawdza obieg zapis → odczyt i to, co najważniejsze: czy gra wczytana z zapisu
 toczy się dalej dokładnie tak samo, jak gdyby jej nie przerywano. Sam zapis
-trafia do localStorage przeglądarki (przyciski „Zapisz” i „Wczytaj”).
+trafia do localStorage przeglądarki: sam co trzy dni i przy zamykaniu strony, a w menu
+gry można dodatkowo zapamiętać chwilę i do niej wrócić.

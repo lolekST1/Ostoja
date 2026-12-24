@@ -19,7 +19,7 @@
  * zajmuje się `src/zapis.ts`.
  */
 
-import type { KonfiguracjaMapy, TypBudynku } from "./typy.ts";
+import type { KonfiguracjaMapy, TypBudynku, Wyprawiony } from "./typy.ts";
 import type { IdZakonczenia } from "./zakonczenia.ts";
 
 /** Kolejność, w jakiej pożegnanie sięga po zdobyte zakończenie. */
@@ -47,6 +47,8 @@ export interface DefinicjaMiejsca {
    */
   przyprowadza: string;
   pozegnanie: Record<string, string>;
+  /** Zdania o wozie wysłanym stąd dalej. Brak na ostatnim miejscu. */
+  woz?: { cel: string; ruszyl: string; czekaja: string };
   /** Nadpisania konfiguracji mapy. Reszta idzie z `dane/mapa.json`. */
   mapa: Partial<KonfiguracjaMapy>;
   /** Nadpisania profilu sezonowego — krótkie lato w górach i nic poza tym. */
@@ -69,6 +71,11 @@ export interface StanKrainy {
   przebyte: { miejsce: string; zakonczenia: IdZakonczenia[] }[];
   /** Kodeks rośnie przez całą krainę i nigdy się nie kasuje. */
   kodeks: string[];
+  /**
+   * Kto przyjechał wozem na bieżące miejsce. Opcjonalne zamiast nowej wersji,
+   * bo `wczytajKraine` odrzuca obcą wersję i podbicie skasowałoby kampanię.
+   */
+  wyprawieni?: Wyprawiony[];
 }
 
 export const WERSJA_KRAINY = 1;
@@ -174,6 +181,7 @@ export function zamknijMiejsce(
   stan: StanKrainy,
   zakonczenia: IdZakonczenia[],
   kodeksOsady: string[],
+  wyprawieni: Wyprawiony[] = [],
 ): StanKrainy {
   const id = stan.biezace;
   const przebyte = stan.przebyte.filter((p) => p.miejsce !== id);
@@ -188,6 +196,7 @@ export function zamknijMiejsce(
     biezace: dalej ? dalej.id : id,
     przebyte,
     kodeks,
+    wyprawieni: dalej ? wyprawieni : [],
   };
 }
 

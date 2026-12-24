@@ -154,3 +154,38 @@ na przebieg.
 Prawdziwa mapa ma 224–426 drzew, a `symuluj.ts` startuje z 900 — mimo to wynik
 pięciu lat wychodzi ten sam. Las na mapie zostaje w okolicy liczby startowej,
 bo gajówka sadzi w swoim kręgu, a nie w próżnię.
+
+---
+
+## Święta i wóz osadników
+
+Średnia ludność po pięciu latach na ośmiu ziarnach (1, 5, 8, 42, 777, 1234, 2024,
+31337), `naMapie.ts`:
+
+| Miejsce | ze świętami | bez świąt | próg „osada ludna" |
+|---|---|---|---|
+| Wierzbnica | 74.3 | 74.3 | bez zmian |
+| Borowa Głusza | 60.0 | 61.1 | bez zmian |
+| Jezierzysko | 70.4 | 72.9 | 74 → 73 |
+| Złote Łany | 70.6 | 71.0 | bez zmian |
+| Kamieniec | 64.0 | 66.1 | 71 → 68 |
+
+Dwa progi zeszły, bo świętująca osada nie dosięgała ich na żadnym ziarnie. Po
+zmianie Jezierzysko sięga progu na jednym ziarnie z ośmiu, Kamieniec też.
+
+Wysłanie wozów w Wierzbnicy kosztuje średnio od zera do trzech osób na końcu
+(71.5–74.1 wobec 74.3), więc wóz jest decyzją, ale nie karą.
+
+`bilans.ts` na pięciu latach zgadza się na siedmiu ziarnach z ośmiu, zostaje 1234.
+Tak samo było przed tą zmianą, więc wcześniejszy zapis o czterech był nieaktualny.
+
+## Rysowanie i pobieranie
+
+| | przed | po |
+|---|---|---|
+| kod gry (gzip) | 377 kB w jednym pliku | 70 kB gry i 340 kB Phasera osobno |
+| najdłuższa klatka | 502 ms | 79 ms bez startu |
+| pełny widok mapy | niemierzone | 12 ms (karta zintegrowana Iris Xe) |
+
+Phaser zmienia nazwę pliku tylko przy zmianie wersji, więc po aktualizacji gry
+gracz pobiera na nowo około 75 kB zamiast 377 kB.

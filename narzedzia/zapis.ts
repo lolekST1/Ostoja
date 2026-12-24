@@ -18,6 +18,8 @@ import type { Dane } from "../src/sim/budynki.ts";
 import { doTekstu, nowaGra, zTekstu } from "../src/sim/stan.ts";
 import { tick } from "../src/sim/tick.ts";
 import type { Swiat } from "../src/sim/tick.ts";
+import { zapasJedzenia } from "../src/sim/osada.ts";
+import { trwajaceSwieto, urzadzSwieto } from "../src/sim/swieta.ts";
 import { utworzLos } from "../src/sim/los.ts";
 
 const KORZEN = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,6 +28,7 @@ const wczytaj = (p: string) => JSON.parse(readFileSync(join(KORZEN, p), "utf8"))
 const dane: Dane = {
   budynki: wczytaj("dane/budynki.json"),
   ulepszenia: wczytaj("dane/ulepszenia.json"),
+  swieta: wczytaj("dane/swieta.json"),
   stale: wczytaj("dane/stale.json"),
 };
 const konfigMapy: KonfiguracjaMapy = wczytaj("dane/mapa.json");
@@ -112,6 +115,26 @@ sprawdz("zapis z nowszej wersji jest odrzucony", !zNowszej.ok,
 const bezMapy = zTekstu(JSON.stringify({ ...JSON.parse(tekst), mapa: undefined }));
 sprawdz("zapis bez mapy jest odrzucony", !bezMapy.ok,
   bezMapy.ok ? "" : bezMapy.powod);
+
+const { swieto: _s, wyprawieni: _w, ...stary } = JSON.parse(tekst);
+const zeStarej = zTekstu(JSON.stringify({ ...stary, wersja: 7 }));
+sprawdz("zapis sprzed świąt i wozów wczytuje się dalej",
+  zeStarej.ok && zeStarej.stan.swieto === null && zeStarej.stan.wyprawieni.length === 0,
+  zeStarej.ok ? "" : zeStarej.powod);
+
+// --- 4b. Święta --------------------------------------------------------------
+
+console.log("\n--- święta ---");
+const swietujaca = nowaGra(dane, konfigMapy, ZIARNO);
+sprawdz("przed oknem święta nie ma", urzadzSwieto(swietujaca, dane) === null);
+swietujaca.czas.dzien = dane.swieta[0].odDnia;
+const jedzeniaPrzed = zapasJedzenia(swietujaca);
+sprawdz("w oknie jest", urzadzSwieto(swietujaca, dane)?.id === dane.swieta[0].id);
+sprawdz("i kosztuje jedzenie", zapasJedzenia(swietujaca) < jedzeniaPrzed);
+sprawdz("drugi raz w tym roku już nie", urzadzSwieto(swietujaca, dane) === null);
+sprawdz("nastrój trwa", trwajaceSwieto(swietujaca, dane) !== null);
+swietujaca.czas.dzien += dane.swieta[0].dniTrwania;
+sprawdz("a potem mija", trwajaceSwieto(swietujaca, dane) === null);
 
 // --- 5. Ten sam zapis daje ten sam przebieg ----------------------------------
 

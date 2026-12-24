@@ -29,7 +29,7 @@ export interface WynikSprintu {
    * nie zmienia, tylko to, co się o niej mówi.
    */
   pozegnanie: string;
-  /** Nazwa następnego miejsca albo null, gdy to było ostatnie. */
+  /** Dokąd teraz („do Borowej Głuszy”) albo null, gdy to było ostatnie miejsce. */
   nastepne: string | null;
   ludnosc: number;
   zdobyte: IdZakonczenia[];
@@ -136,7 +136,7 @@ export function utworzEkranKonca(
     const stopka = document.createElement("p");
     stopka.className = "drobne";
     stopka.textContent =
-      "Wszystkich naraz zdobyć się nie da — osada, która rośnie najszybciej, " +
+      "Wszystkich naraz zdobyć się nie da, bo osada, która rośnie najszybciej, " +
       "bierze z lasu więcej, niż on zdąży odrosnąć. Następnym razem możesz " +
       "poprowadzić ją inaczej.";
     srodek.append(stopka);
@@ -149,7 +149,7 @@ export function utworzEkranKonca(
     if (w.nastepne) {
       const ruszaj = document.createElement("button");
       ruszaj.className = "glowny";
-      ruszaj.textContent = `Ruszamy do ${w.nastepne}`;
+      ruszaj.textContent = `Ruszamy ${w.nastepne}`;
       ruszaj.addEventListener("click", naDalej);
       guziki.append(ruszaj);
     }

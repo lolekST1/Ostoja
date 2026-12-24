@@ -19,6 +19,7 @@
  * Zwykły HTML nałożony na canvas (zasada 4).
  */
 
+import { drzewko } from "./ikony.ts";
 import type { DefinicjaMiejsca, Kraina, StanKrainy } from "../sim/kraina.ts";
 import { czyOtwarte, czyPrzebyte, numerMiejsca, skadPrzyszli } from "../sim/kraina.ts";
 
@@ -63,6 +64,15 @@ export function utworzEkranKrainy(
     const srodek = document.createElement("div");
     srodek.className = "koniec-srodek kraina-srodek";
 
+    // Brama z boru: te same drzewa, które za chwilę będą stać na mapie.
+    for (const [strona, gatunek] of [["lewe", "swierk"], ["prawe", "dab"]] as const) {
+      const drzewo = document.createElement("img");
+      drzewo.src = drzewko(gatunek, "lato");
+      drzewo.alt = "";
+      drzewo.className = `brama ${strona}`;
+      srodek.append(drzewo);
+    }
+
     srodek.append(rysujDroge(kraina, stanKrainy));
 
     const naglowek = document.createElement("div");
@@ -70,7 +80,7 @@ export function utworzEkranKrainy(
     const numer = numerMiejsca(kraina, miejsce.id) + 1;
     naglowek.innerHTML =
       `<h2>${miejsce.nazwa}</h2>` +
-      `<p class="drobne">Miejsce ${numer} z ${kraina.miejsca.length} — ${miejsce.teren}.</p>`;
+      `<p class="drobne">Miejsce ${numer} z ${kraina.miejsca.length}: ${miejsce.teren}.</p>`;
     srodek.append(naglowek);
 
     for (const akapit of miejsce.wprowadzenie) {
@@ -100,6 +110,17 @@ export function utworzEkranKrainy(
         lista.append(wiersz);
       }
       srodek.append(lista);
+    }
+
+    // Ci, którzy pojechali wozem, czekają tu z imienia. To jest cała nagroda za
+    // wóz, której nie widać w liczbach.
+    const przodem = stanKrainy.wyprawieni ?? [];
+    const skad = kraina.miejsca[numer - 2]?.woz;
+    if (skad && przodem.length > 0 && miejsce.id === stanKrainy.biezace) {
+      const p = document.createElement("p");
+      p.className = "czekaja";
+      p.textContent = `${skad.czekaja} Czekają: ${przodem.map((o) => o.imie).join(", ")}.`;
+      srodek.append(p);
     }
 
     const guziki = document.createElement("div");

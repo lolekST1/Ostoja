@@ -253,7 +253,7 @@ Później, jeśli się sprawdzi: wyprawy coś **znajdują** — złoże za rzek�
 babę (wpis w Kodeksie), wędrowca, który dołącza. Najtańszy sposób na to, żeby
 mapa była warta oglądania.
 
-### Etap 5 — stopnie osady ✅ ZROBIONE, wyprawianie osadników ⏳ z etapem 6
+### Etap 5 — stopnie osady i wyprawianie osadników ✅ ZROBIONE
 
 | stopień | warunek (czyn, nie liczba) | odblokowuje |
 |---|---|---|
@@ -429,7 +429,7 @@ dlatego nowe miary muszą powstać wcześniej.
 2. ~~Etap 2 — zapasy na zimę~~ **zrobione**
 3. ~~Etap 3 — zakończenia sprintu~~ **zrobione**
 4. ~~Etap 4 — wyprawy~~ **zrobione (bez łowów i kamienia — patrz wyżej)**
-5. ~~Etap 5 — stopnie osady~~ **zrobione**; wyprawianie osadników razem z etapem 6
+5. ~~Etap 5 — stopnie osady~~ **zrobione**, razem z wozem osadników (`src/sim/woz.ts`)
 6. ~~Etap 6 — kraina~~ **zrobione**
 
 Etapy 1–3 to minimum, które trzyma się kupy samo: bez zakończeń usunięcie

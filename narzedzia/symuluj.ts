@@ -42,6 +42,7 @@ const wczytaj = (p: string) => JSON.parse(readFileSync(join(KORZEN, p), "utf8"))
 const dane: Dane = {
   budynki: wczytaj("dane/budynki.json"),
   ulepszenia: wczytaj("dane/ulepszenia.json"),
+  swieta: wczytaj("dane/swieta.json"),
   stale: wczytaj("dane/stale.json"),
 };
 
@@ -121,6 +122,7 @@ const stan: StanGry = {
   wiesc: 0,
   zapasyNaZime: false,
   zimyZZapasami: 0,
+  swieto: null, wyprawieni: [],
   wyprawy: [],
   ziarno: ZIARNO,
 };
