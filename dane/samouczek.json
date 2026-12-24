@@ -2,50 +2,50 @@
   {
     "id": "powitanie",
     "tytul": "Twoja osada",
-    "tekst": "Dziesięcioro ludzi, trzy chaty i magazyn. Czas stoi — nic się nie wydarzy, dopóki go nie ruszysz. Rozejrzyj się spokojnie: przeciągnij mapę myszą, kółkiem przybliż.",
-    "dalej": "Rozejrzałem się"
+    "tekst": "Masz dziesięcioro ludzi, trzy chaty i magazyn. Czas stoi, więc nic się nie wydarzy, dopóki go nie ruszysz. Rozejrzyj się spokojnie: mapę przeciągasz myszą albo palcem, a przybliżasz kółkiem albo dwoma palcami.",
+    "dalej": "Już się rozglądam"
   },
   {
     "id": "jedzenie",
     "tytul": "Jedzenie sprowadza ludzi",
-    "tekst": "Do osady, w której jest co jeść, schodzą się nowi osadnicy — i zabierają zapas ze sobą na drogę. To jedyna rzecz, na którą jedzenie schodzi. Wybierz z listy po prawej Chatę zbieraczy i postaw ją przy lesie: jagody są od pierwszego dnia i niczego nie zużywają.",
-    "wskazowka": "Zielony podkład znaczy, że można tu stawiać. Prawy przycisk myszy odkłada budynek."
+    "tekst": "Do osady, w której jest co jeść, chętnie przychodzą nowi osadnicy. W zakładce „Budowa” wybierz Chatę zbieraczy i postaw ją przy lesie. Jagody są tam od pierwszego dnia, a zbieranie niczego nie zużywa.",
+    "wskazowka": "Zielony podkład znaczy, że tu można stawiać. Jeśli się rozmyślisz, wciśnij „Odłóż”."
   },
   {
     "id": "opal",
     "tytul": "Drewno jest budulcem",
-    "tekst": "Chata, tartak, pole i reszta początków idą z okrąglaków — a okrąglaki bierze się z lasu. Postaw Leśniczówkę tak, żeby jej krąg objął jak najwięcej drzew.",
-    "wskazowka": "Biały okrąg pokazuje, skąd budynek będzie brać. Leśniczówka poza lasem nie zetnie nic."
+    "tekst": "Chata, tartak i pole powstają z drewna, a drewno bierze się z lasu. Postaw Leśniczówkę tak, żeby jej krąg objął jak najwięcej drzew.",
+    "wskazowka": "Krąg pokazuje, skąd budynek będzie brać. Leśniczówka postawiona z dala od lasu nie zetnie nic."
   },
   {
     "id": "czas",
     "tytul": "Ruszaj czas",
-    "tekst": "Kliknij 1×. Dwoje ludzi ruszy na plac budowy i zacznie stawiać dopiero, gdy tam dojdą — budowa kosztuje ręce, nie tylko surowiec, więc naraz stawia się jeden budynek. Pauza jest zawsze pod ręką, spacja też ją włącza.",
-    "wskazowka": "Nic nie ubywa samo z siebie. Możesz stać na pauzie tyle, ile chcesz, i nic cię to nie kosztuje."
+    "tekst": "Wciśnij „1×” u góry mapy. Dwoje ludzi ruszy na plac i zacznie budować dopiero, gdy tam dojdzie. Naraz powstaje jeden budynek, a następne czekają na swoją kolej.",
+    "wskazowka": "Nic nie ubywa samo z siebie, więc możesz stać na pauzie tak długo, jak chcesz. Czas zatrzymuje też spacja."
   },
   {
     "id": "osadnicy",
     "tytul": "Jak rośnie osada",
-    "tekst": "U góry stoją dwie liczby, od których zależy wszystko. Zadowolenie mówi, jak chętnie ludzie tu przychodzą — podnosi je pełna spiżarnia, kapliczka i bajarz. Obok widać, ile jedzenia potrzebuje następny osadnik i kiedy przyjdzie. Im większa osada, tym drożej — i tym więcej trzeba wyrobić.",
-    "wskazowka": "Osadnik przyjdzie tylko wtedy, gdy ma gdzie zamieszkać. Bez wolnego miejsca w chacie czeka pod lasem.",
+    "tekst": "Buźka u góry pokazuje zadowolenie, czyli to, jak chętnie ludzie tu przychodzą. Poprawia je pełna spiżarnia, kapliczka i bajarz, a także święta. Każdy nowy osadnik kosztuje trochę jedzenia, a im większa osada, tym więcej go trzeba.",
+    "wskazowka": "Osadnik przyjdzie tylko wtedy, gdy znajdzie wolne miejsce w chacie.",
     "dalej": "Rozumiem"
   },
   {
     "id": "panel",
-    "tytul": "Panel pod mapą",
-    "tekst": "Po lewej stronie panelu jest to, co się zacięło: komu brakuje rąk, gdzie skończył się surowiec, co wstrzymuje wzrost osady. Po prawej — ile czego przybywa i ubywa każdego dnia. To jest miejsce, w które patrzysz, gdy nie wiesz, co dalej.",
+    "tytul": "Gdzie się korkuje",
+    "tekst": "Pod drogowskazem po lewej jest wszystko, co się zacięło: komu brakuje rąk, gdzie skończył się surowiec i co wstrzymuje osadników. Niżej widać, czego przybywa i ubywa każdego dnia. Zaglądaj tam, gdy nie wiesz, co dalej.",
     "dalej": "Rozumiem"
   },
   {
     "id": "gajowka",
-    "tytul": "Las się nie odnawia sam",
-    "tekst": "Leśniczówka wycina drzewa i las wokół niej pustoszeje. Postaw Gajówkę tam, gdzie się wycina — sadzi w swoim kręgu, więc ustawiona pod chatami zalesi łąkę w środku wsi i nic z tego nie będzie.",
+    "tytul": "Las potrzebuje pomocy",
+    "tekst": "Leśniczówka wycina drzewa i las wokół niej pustoszeje. Postaw Gajówkę tam, gdzie się wycina, bo sadzi tylko w swoim kręgu.",
     "wskazowka": "Jedna gajówka wystarcza na dwie leśniczówki. Gdy wytniesz dużo więcej, niż posadzisz, leszy wstrzyma wyrąb."
   },
   {
     "id": "koniec",
     "tytul": "Reszta jest twoja",
-    "tekst": "Dalej prowadzi łańcuch: tartak przecina drewno na deski, bez których nie ruszy nic murowanego, pole i młyn dają mąkę, piekarnia chleb, a bajarz zamienia chleb w opowieści, za które kupisz ulepszenia. Kodeks zapełni się sam, gdy spotkasz duchy.",
+    "tekst": "Tartak zrobi z drewna deski, pole i młyn dadzą mąkę, a piekarnia upiecze chleb. Bajarz zamieni chleb w opowieści, za które kupisz ulepszenia. Osada zapisuje się sama, więc możesz ją zostawić i wrócić, kiedy zechcesz.",
     "dalej": "Gram"
   }
 ]

@@ -323,19 +323,17 @@ Pusty Kodeks też coś mówi: „wpisy otwierają się same, gdy spotkasz ducha 
 
 **Żadne odblokowanie w grze nie może zależeć od odpowiedzi na pytanie.** W momencie gdy pojawi się okienko „ile mąki potrzeba na chleb", gra przestaje uczyć i zaczyna odpytywać, a dzieci wyczuwają to natychmiast. Dziecko zapamięta południcę, bo raz mu zabiła kobietę na polu.
 
-Kalendarz obrzędowy dorzuca cztery daty: gaik na wiosnę, Kupała w środku lata, dożynki po żniwach, Dziady zimą. Obrzęd kosztuje surowce i daje bonus na sezon. Można pominąć, ale sezon będzie trudniejszy.
+Kalendarz dorzuca cztery święta: Jare Gody na wiosnę, Kupałę latem, Dożynki jesienią i Szczodre Gody zimą. Święto kosztuje jedzenie, a daje zadowolenie na szesnaście dni i dwie opowieści. Kto nie świętuje, niczego nie traci (zasada 9 z CLAUDE.md).
 
 ---
 
 ## 9. Grafika
 
-**Kenney Medieval RTS**, kenney.nl/assets/medieval-rts. CC0, 120 elementów, rzut ortogonalny, wektory. Ikony surowców i ulepszeń: Kenney Game Icons.
+**Wszystko maluje kod.** Przy starcie gry `src/render/` rysuje budynki, ludzi, drzewa i skały do jednego atlasu, trzy razy większe niż na mapie, żeby po przybliżeniu nie traciły kresek. Pierwsza wersja stała na arkuszu Kenney Medieval RTS (CC0); plik został w `public/grafika`, ale gra go już nie wczytuje.
 
-**Pory roku przez zabarwienie**, `setTint` plus filtr na scenie. Cztery zestawy kafelków to czterokrotnie więcej rysowania i pierwsza rzecz, która zatrzymałaby projekt.
+**Każda pora roku ma własne rysunki.** Zimą na dachach leży śnieg, jesienią brzozy żółkną, a pola przechodzą od zieleni do złota. Komplet liczy się sam z tego samego kodu, więc nie kosztuje czterokrotnie więcej rysowania.
 
 **Duchów nie rysujemy.** Leszy to zielona poświata rozlewająca się po lesie, gdy jest zły. Domowik to znikające liczby i drobny ruch w magazynie. Duch, którego nie widać, jest straszniejszy i tańszy. Potrzebne są tylko cztery ikony do Kodeksu.
-
-**Na dziś grafiki jeszcze nie ma.** Teren, budynki i ludzie to jednolite prostokąty i kółka rysowane w `src/render/scenaGry.ts`. Kolory trzymają się jednak docelowego podziału (kafelek terenu, bryła budynku, znacznik człowieka), więc wejście kafelków Kenneya sprowadzi się do podmiany tekstur w jednym pliku, a nie do przepisywania sceny.
 
 Plac budowy to rusztowanie z paskiem postępu, wycięty las to pniak, młodnik po gajówce jaśnieje, aż odrośnie. Podkład pod kursorem przy stawianiu ma trzy kolory: zielony (można), żółty (można, ale pójdzie las pod topór) i czerwony (nie tutaj). Krąg zbioru rysuje się z promienia **po ulepszeniach**, żeby „wóz i ścieżki" był widoczny, a nie tylko zapisany w Kodeksie.
 
@@ -345,7 +343,7 @@ Plac budowy to rusztowanie z paskiem postępu, wycięty las to pniak, młodnik p
 
 Wchodzi: mapa 40×40, jedna, generowana raz i zapisana na stałe; zbieractwo, łańcuch drzewny, gliniany i chlebowy; bajarz i osiem ulepszeń; cztery pory roku; domowik i leszy z przymierzami; Kodeks z dwoma wpisami; sterowanie prędkością; panel „gdzie się korkuje" z produkcją i zużyciem dziennym każdego surowca; zapis stanu.
 
-Nie wchodzi, świadomie: generowanie map, handel, drogi, zwierzęta, choroby, obrzędy, dźwięk.
+Nie wchodzi, świadomie: generowanie map, handel, drogi, zwierzęta, choroby, obrzędy, dźwięk. (Święta i dźwięk doszły później).
 
 **Południca i wodnik weszli po fakcie.** Na starcie byli odłożeni, bo wymagali rzeczy, których nie było: pierwsza wstrzymywania budynków, drugi rzeki i liczenia odległości. Gdy po kroku 7 obie te rzeczy już istniały, dołożenie obu duchów kosztowało jeden wieczór — i to jest argument za kolejnością prac z CLAUDE.md, a nie przeciw niej.
 
@@ -357,21 +355,17 @@ Kryterium przejścia dalej: dziecko siada, gra dwadzieścia minut i samo z siebi
 
 ## 11. Techniczne
 
-Phaser 3, TypeScript, Vite. Repo na GitHubie, deploy na Vercela, zapis w localStorage.
+Phaser 3, TypeScript, Vite. Repo na GitHubie, gra wystawiana na GitHub Pages, zapis w localStorage.
 
 **Symulacja nie wie, że Phaser istnieje.** Cały `src/sim/` to czysty TypeScript bez importów z Phasera. Dostęp do mapy idzie przez interfejs `Swiat`, więc to samo `tick()` działa w grze i w narzędziu balansującym, gdzie mapa jest zastąpiona licznikami. Dzięki temu pięć lat gry przelatuje w ćwierć sekundy zamiast w szesnaście minut. Wersja po kafelkach (`src/sim/swiat.ts`) jest tym samym interfejsem, tylko prawdziwym: wycina konkretne drzewa od najbliższego, zamienia wybrane złoże gliny w ziemię i sadzi tam, gdzie jest miejsce.
 
 **Chodzenie jest warstwą widoku, nie ekonomii.** Produkcja liczy się z przydziału pracy, a nie z tego, czy człowiek zdążył dojść do warsztatu. Gdyby zależała od dojścia, narzędzie balansujące — które mapy nie ma — przestałoby mówić prawdę o bilansie, a to ono, nie granie w przeglądarce, ustawia liczby w tej grze. Dlatego `ruszLudzi()` woła warstwa przeglądarki po ticku, a nie sam tick. Jedyny wyjątek to postęp budowy (sekcja 5) i jest wyjątkiem właśnie dlatego, że nie dotyka produkcji dobowej.
 
-**Grafika: Kenney Medieval RTS (CC0).** Jeden arkusz `public/grafika/kenney-medieval-rts.png`, 18×7 klatek po 64 px, margines i odstęp po 32. Numery klatek siedzą w `scenaGry.ts`, nie w `dane/` — to nie są liczby balansowe (zasada 3), tylko wybór obrazka, dokładnie tak jak wcześniej kolor prostokąta.
-
-Kafelek urósł z 16 px do 32, a przybliżenie kamery spadło z ×2 na ×1: na ekranie wychodzi tyle samo mapy, ale rysunek 64 px dzieli się przez dwa bez reszty, zamiast być zbijanym do 16 i rozciąganym z powrotem. `pixelArt` jest wyłączony — arkusz jest rysunkiem wektorowym i przy NEAREST traci kreski.
+**Rysunki.** `pedzel.ts` to wspólne narzędzia malarskie, `budynki.ts`, `postacie.ts` i `przyroda.ts` to same rysunki, `atlas.ts` składa je w teksturę, a `nastroj.ts` dodaje światło, dym, śnieg i ognisko. Numery i kolory siedzą w kodzie, nie w `dane/`: to wybór obrazka, nie balans.
 
 Las i glina mają po cztery gęstości, dobierane po `zasob` kafelka. Dzięki temu po mapie widać, ile jeszcze zostało: krąg wyrobionej leśniczówki rzednie na oczach, a wycięty kafelek zostaje łąką z pniakiem. To ta sama informacja, którą panel podaje liczbą, tylko czytelna bez klikania.
 
-Teren idzie do jednej `RenderTexture` rysowanej wsadowo (`beginDraw` / `batchDraw` / `endDraw`). Po jednym kafelku każde `draw()` zamyka partię i czeka na kartę graficzną — przy 1600 kafelkach i przerysowaniu za każdym ściętym drzewem przeglądarka sypie ostrzeżeniami o wstrzymaniu GPU.
-
-**Pory roku przez `setTint` całego terenu**, nie przez cztery komplety kafelków: lato lekko złote, jesień rdzawa, zima siwa. Budynków i ludzi nie barwimy — chata ma wyglądać tak samo w lipcu i w styczniu, bo po jej wyglądzie gracz ją rozpoznaje.
+Ziemię, wodę i śnieg liczy shader (`teren.ts`) z dwóch małych tekstur, po pikselu na kafelek. Zmiana jednego kafelka to przepisanie kilku tysięcy pikseli, a drzewa i skały przerysowują się tylko tam, gdzie kafelek naprawdę się zmienił.
 
 **Drzwi budynku są pośrodku dolnej krawędzi.** Dopóki budynki były prostokątami, lewy górny róg nikomu nie przeszkadzał. Odkąd są rysunkami, wejście widać na obrazku od frontu, a ludzie zbierający się przy rogu stali dosłownie na dachu. Liczy to `drzwiBudynku()` w `ludzie.ts` i muszą go używać wszyscy: `cel()`, `zakwateruj()` i `stoiPrzy()`, bo inaczej budowniczy „dochodzi" gdzie indziej, niż stoi.
 
@@ -385,7 +379,9 @@ src/
   zapis.ts      localStorage — jedyne miejsce, które wie o przeglądarce
   sim/          typy.ts stan.ts tick.ts budynki.ts budowa.ts ludzie.ts
                 swiat.ts duchy.ts ulepszenia.ts mapa.ts szukanie.ts los.ts
-  render/       scenaGry.ts pory.ts
+  dzwieki.ts    dźwięki liczone w przeglądarce, bez plików
+  render/       scenaGry.ts teren.ts atlas.ts pedzel.ts budynki.ts
+                przyroda.ts postacie.ts nastroj.ts
   ui/           pasek.ts menuBudowy.ts panel.ts, dalej kodeks
 dane/           budynki.json ulepszenia.json stale.json kodeks.json mapa.json
 narzedzia/      symuluj.ts naMapie.ts podglad.ts zapis.ts
@@ -570,10 +566,6 @@ Wszystkie teksty siedzą w `dane/kraina.json`, razem z terenem, umiejętnością
 ## 13. Co zostało
 
 Zakres pierwszej wersji z sekcji 10 jest zamknięty: mapa, trzy łańcuchy produkcyjne, budowa, pory roku, **cztery** duchy z przymierzami, Kodeks, panel „gdzie się korkuje", zapis, balans, rozbiórka gotowego budynku i samouczek. Reszta to rzeczy świadomie odłożone.
-
-**Wyprawianie osadników z Grodu.** Druga połowa etapu 5 z `PLAN.md`: wóz, zapasy, kilkoro ludzi ruszających założyć następną osadę. Kraina już stoi, więc jest wreszcie dokąd ich wyprawić — dziś przejście na następne miejsce jest guzikiem na ekranie końcowym, a ma być czynem w grze.
-
-**Grafika Kenneya.** Teren, budynki i ludzie to na dziś prostokąty i kółka. Kolory trzymają się docelowego podziału, więc podmiana to wymiana tekstur w `src/render/scenaGry.ts`, nie przepisywanie sceny.
 
 **Czy dzieci mają swoje gospodarstwa z imionami** — i czy to zmienia cokolwiek mechanicznie, czy jest tylko nazwą i osobnym panelem. Tanie jest to drugie i prawdopodobnie wystarczy.
 

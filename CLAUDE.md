@@ -24,8 +24,11 @@ Pełny opis projektu: `OSTOJA.md`. Przeczytaj go, zanim cokolwiek napiszesz.
 > umiejętność i żegna zdaniem zależnym od zdobytych zakończeń. Kampania żyje
 > w osobnym kluczu `ostoja:kraina`, więc „Nowa osada" jej nie kasuje.
 >
-> Zostaje **wyprawianie osadników** — druga połowa etapu 5. Kraina już jest,
-> więc jest dokąd ich wyprawić.
+> **Wóz osadników domyka etap 5.** Gród może wysłać czworo ludzi przodem do
+> następnego miejsca (`src/sim/woz.ts`), a oni czekają tam z gotową chatą.
+> Między mapami przechodzą ludzie i wiedza, nigdy surowce. Do tego doszły cztery
+> święta pór roku (`src/sim/swieta.ts`, teksty i liczby w `dane/swieta.json`):
+> kosztują jedzenie, dają zadowolenie i opowieści, a pominięcie nie kosztuje nic.
 
 Autor nie jest programistą. Wyjaśniaj decyzje po polsku, zwięźle, i nie zostawiaj
 rzeczy do dokończenia „przez użytkownika".
@@ -85,8 +88,9 @@ o bilansie. Ruch jest po to, żeby osada wyglądała na żywą.
 **11. Nie projektuj pod rzadkie przypadki, o które nikt nie prosił.**
 Kod obsługuje to, co gra robi dziś. Bez zabezpieczeń na „a gdyby kiedyś…”,
 bez parametrów na zapas i bez obsługi stanów, do których symulacja nie
-dochodzi. Prawdziwe błędy poprawiamy, a zgłoszenia reviewera z niskim
-iloczynem częstości i wagi trafiają na listę odłożonych, nie do kodu.
+dochodzi. Prawdziwe błędy poprawiamy, także rzadkie, jeśli są poważne (np. utrata
+zapisu gry). Zgłoszenia reviewera mało prawdopodobne i mało szkodliwe trafiają na
+listę odłożonych, nie do kodu.
 
 ---
 
@@ -119,8 +123,12 @@ Pełne opisy z liczbami i powodami: `docs/PULAPKI.md`. Zanim zmienisz coś, czeg
 - Drewno buduje początek, deski resztę.
 - Postęp budowy liczą obecni, nie przydzieleni.
 - Ludzie chodzą po zapisanej trasie, nie po prostej do celu.
-- Kafelek ma 32 px, bo rysunek ma 64.
-- Teren rysuj wsadowo.
+- Kafelek ma 32 px, a rysunek trzy razy tyle.
+- Teren maluje shader, a nie tysiąc sześćset kafelków.
+- W ukrytej karcie kamera nie zna swojego położenia.
+- Święto musi dawać opowieści, inaczej zmniejsza osadę.
+- Ekran między mapami nie może zostawiać starego zapisu.
+- Id budynku sprawdzaj w stanie gry, nie licznikiem w `main.ts`.
 - Drzwi budynku są u dołu bryły, nie w lewym górnym rogu.
 - Nie pisz graczowi, czego w grze nie ma.
 - Panel nie może obiecać tego samego lasu dwa razy.
@@ -200,15 +208,13 @@ Wyniki pomiarów po kolejnych etapach (ludność, zakończenia, stan `bilans.ts`
 
 ## Co zostało
 
-Dalsze prace prowadzi **`PLAN.md`** — została druga połowa etapu 5,
-wyprawianie osadników. Poza nim zostaje:
+Wszystkie etapy z **`PLAN.md`** są zrobione. Zostaje:
 
 1. **Zderzenie z dzieckiem.** Kryterium z sekcji 10: dziecko siada, gra
    dwadzieścia minut i samo mówi „jeszcze raz". Tego nie zmierzy żadne
    narzędzie i żadna symulacja.
-2. **Domknąć `bilans.ts`.** Cztery ziarna z ośmiu (1, 42, 777, 2024) zgadzają
-   się, na pozostałych odchył 0.06–0.16 przy progu 0.05 — na drewnie, glinie,
-   cegle, mące i chlebie, o różnych znakach. Przyczyna jest ustalona (warsztat
+2. **Domknąć `bilans.ts`.** Siedem ziaren z ośmiu zgadza się, zostaje 1234
+   (próg 0.05). Przyczyna jest ustalona (warsztat
    z rozpoczętym cyklem kończy go bez wsadu, a bilans w tym dniu mówi „stoi"),
    lekarstwo nie. Dopóki to stoi, każdą zmianę w `src/sim/bilans.ts` trzeba
    mierzyć na wszystkich ośmiu ziarnach, a nie na jednym. I sprawdzać
@@ -248,9 +254,11 @@ Postęp siedzi w localStorage osobno od zapisu (`ostoja:samouczek`), żeby
 
 ## Stos i konwencje
 
-Phaser 3, TypeScript, Vite, deploy na Vercela, zapis w localStorage.
-Grafika: Kenney Medieval RTS (CC0). Pory roku przez `setTint`, nie przez cztery
-komplety kafelków. Duchów nie rysujemy, są efektem świetlnym i ikoną w Kodeksie.
+Phaser 3 (WebGL), TypeScript, Vite, GitHub Pages, zapis w localStorage.
+Grafika powstaje w kodzie przy starcie gry: `src/render/` maluje budynki, ludzi
+i drzewa do jednego atlasu, a teren liczy shader w `teren.ts`. Każda pora roku ma
+własne rysunki. Duchów nie rysujemy, są efektem świetlnym i ikoną w Kodeksie.
+Dźwięki też są liczone (`src/dzwieki.ts`), bez plików.
 
 Nazwy w kodzie po polsku, bez polskich znaków (`lesniczowka`, `maka`, `zboze`).
 Komentarze po polsku, tylko tam gdzie wyjaśniają **dlaczego**, nie **co**.
@@ -259,9 +267,8 @@ Komentarze po polsku, tylko tam gdzie wyjaśniają **dlaczego**, nie **co**.
 
 ## Kolejność prac
 
-Zrobione: 1, 2, 3, 4, 5, 6, 7 — pierwsza wersja — etapy 1–4 z `PLAN.md`,
-pierwsza połowa etapu 5 (stopnie osady bramkują budynki) i etap 6 (kraina
-z pięciu miejsc). Zostaje wyprawianie osadników i „Co zostało" wyżej.
+Zrobione: 1, 2, 3, 4, 5, 6, 7 (pierwsza wersja) i wszystkie etapy z `PLAN.md`.
+Zostaje „Co zostało" wyżej.
 
 1. ~~`mapa.ts` i generator mapy 40×40, plus `szukanie.ts` (A*)~~
 2. ~~`stan.ts`: zapis i odczyt, wersjonowanie~~

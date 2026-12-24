@@ -27,6 +27,9 @@ import {
   zakonczeniaMiejsca,
   zamknijMiejsce,
 } from "../src/sim/kraina.ts";
+import type { Dane } from "../src/sim/budynki.ts";
+import { nowaGra } from "../src/sim/stan.ts";
+import { stanWozu, wyprawWoz } from "../src/sim/woz.ts";
 import type { KonfiguracjaMapy } from "../src/sim/typy.ts";
 import { TYPY_BUDYNKOW } from "../src/sim/typy.ts";
 
@@ -198,6 +201,57 @@ sprawdz(
   "ale nowa osada dostaje wiedzę o leszym bez przymierza z nim",
 );
 sprawdz(wiedzaDoOsady(stan).includes("leszy"), "sama wiedza o duchu jedzie dalej");
+
+// ---------------------------------------------------------------------------
+console.log("\nwóz osadników");
+
+const dane: Dane = {
+  budynki,
+  ulepszenia: wczytaj("dane/ulepszenia.json"),
+  swieta: wczytaj("dane/swieta.json"),
+  stale,
+};
+const grod = nowaGra(dane, konfigBaza, 1234);
+grod.pula.deska = 100;
+grod.pula.chleb = 200;
+sprawdz(stanWozu(grod, dane).brak === "stopien", "Polana wozu nie wyprawi");
+
+// Gród: przymierze i dwie zimy z zapasami, a do tego dość ludzi, żeby wóz ruszył.
+grod.kodeks.push("przymierze-leszy");
+grod.zimyZZapasami = 2;
+const wzor = grod.mieszkancy[0];
+for (let i = 0; i < 25; i++) grod.mieszkancy.push({ ...wzor, id: `x_${i}`, wiek: 20 + i });
+const przed = grod.mieszkancy.length;
+const imiona = wyprawWoz(grod, dane);
+sprawdz(
+  imiona?.length === stale.woz.ludzi && grod.mieszkancy.length === przed - stale.woz.ludzi,
+  "wóz zabiera ludzi z osady",
+);
+sprawdz(grod.pula.deska === 100 - stale.woz.deska, "i deski na drogę");
+wyprawWoz(grod, dane);
+sprawdz(
+  wyprawWoz(grod, dane) === null && stanWozu(grod, dane).brak === "komplet",
+  `trzeciego wozu już nie ma (limit ${stale.woz.maksWozow})`,
+);
+
+const poWozach = zamknijMiejsce(kraina, nowaKraina(kraina), [], [], grod.wyprawieni);
+const zwykla = nowaGra(dane, konfigBaza, 77);
+const zLudzmi = nowaGra(dane, konfigBaza, 77, { wyprawieni: poWozach.wyprawieni });
+sprawdz(
+  zLudzmi.mieszkancy.length === zwykla.mieszkancy.length + grod.wyprawieni.length,
+  "następna osada zaczyna z ludźmi z wozów",
+);
+sprawdz(zLudzmi.mieszkancy.every((m) => m.dom !== null), "i każdy ma dach");
+sprawdz(
+  JSON.stringify(zLudzmi.pula) === JSON.stringify(zwykla.pula),
+  "ale ani jednego surowca więcej (zasada 9)",
+);
+for (const m of kraina.miejsca) {
+  sprawdz(
+    (m.woz !== undefined) === (nastepneMiejsce(kraina, m.id) !== null),
+    `${m.nazwa}: zdania o wozie są wtedy, gdy jest dokąd jechać`,
+  );
+}
 
 // ---------------------------------------------------------------------------
 console.log("\nteren i progi");

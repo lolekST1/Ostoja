@@ -32,6 +32,7 @@ const wczytaj = (p: string) => JSON.parse(readFileSync(join(KORZEN, p), "utf8"))
 const dane: Dane = {
   budynki: wczytaj("dane/budynki.json"),
   ulepszenia: wczytaj("dane/ulepszenia.json"),
+  swieta: wczytaj("dane/swieta.json"),
   stale: wczytaj("dane/stale.json"),
 };
 const konfigMapy: KonfiguracjaMapy = wczytaj("dane/mapa.json");

@@ -13,12 +13,15 @@ import { doTekstu, zTekstu } from "./sim/stan.ts";
 import type { WynikOdczytu } from "./sim/stan.ts";
 
 const KLUCZ = "ostoja:zapis";
+/** Zapis, który robi gracz. Osobno, bo autozapis nadpisałby go po trzech dniach. */
+const KLUCZ_RECZNY = "ostoja:zapis-reczny";
+const KLUCZ_NIECZYTELNY = "ostoja:zapis-nieczytelny";
 const KLUCZ_SAMOUCZKA = "ostoja:samouczek";
 const KLUCZ_KRAINY = "ostoja:kraina";
 
-export function zapiszGre(stan: StanGry): { ok: true } | { ok: false; powod: string } {
+export function zapiszGre(stan: StanGry, reczny = false): { ok: true } | { ok: false; powod: string } {
   try {
-    localStorage.setItem(KLUCZ, doTekstu(stan));
+    localStorage.setItem(reczny ? KLUCZ_RECZNY : KLUCZ, doTekstu(stan));
     return { ok: true };
   } catch (blad) {
     // Najczęstszy powód to przepełniony localStorage albo tryb prywatny.
@@ -26,18 +29,28 @@ export function zapiszGre(stan: StanGry): { ok: true } | { ok: false; powod: str
   }
 }
 
-export function wczytajGre(): WynikOdczytu | null {
-  const tekst = localStorage.getItem(KLUCZ);
+export function wczytajGre(reczny = false): WynikOdczytu | null {
+  const tekst = localStorage.getItem(reczny ? KLUCZ_RECZNY : KLUCZ);
   if (tekst === null) return null;
-  return zTekstu(tekst);
-}
-
-export function czyJestZapis(): boolean {
-  return localStorage.getItem(KLUCZ) !== null;
+  const wynik = zTekstu(tekst);
+  // Gra rusza wtedy z nową osadą i autozapis nadpisałby jedyną kopię starej.
+  if (!wynik.ok && !reczny) {
+    try {
+      localStorage.setItem(KLUCZ_NIECZYTELNY, tekst);
+    } catch {
+      // Pełny magazyn. Nic więcej nie da się tu zrobić.
+    }
+  }
+  return wynik;
 }
 
 export function skasujZapis(): void {
   localStorage.removeItem(KLUCZ);
+}
+
+/** Osada z poprzedniego miejsca krainy nie ma już do czego wracać. */
+export function skasujZapisReczny(): void {
+  localStorage.removeItem(KLUCZ_RECZNY);
 }
 
 /**

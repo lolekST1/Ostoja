@@ -14,6 +14,8 @@
 import type { Dane } from "../sim/budynki.ts";
 import { ulepszeniaPoKoszcie } from "../sim/budynki.ts";
 import type { IdUlepszenia, StanGry } from "../sim/typy.ts";
+import { ikona } from "./ikony.ts";
+import { podmien } from "./podmien.ts";
 
 export interface MenuUlepszen {
   odswiez: (stan: StanGry) => void;
@@ -40,13 +42,12 @@ export function utworzMenuUlepszen(
   for (const def of ulepszeniaPoKoszcie(dane)) {
     const guzik = document.createElement("button");
     guzik.className = "budynek";
-    guzik.title = def.opis;
     guzik.innerHTML =
       `<span class="naglowek">` +
       `<span class="nazwa">${def.nazwa}</span>` +
       `<span class="ile"></span>` +
       `</span>` +
-      `<span class="koszt">${def.koszt} opowieści</span>` +
+      `<span class="koszt"><span title="opowieści">${def.koszt} ${ikona("opowiesc")}</span></span>` +
       `<span class="po-co">${def.opis}</span>` +
       `<span class="brak"></span>`;
     guzik.addEventListener("click", () => naKupno(def.id));
@@ -63,9 +64,12 @@ export function utworzMenuUlepszen(
 
       // Bez bajarza opowieści nie ma skąd wziąć i cała lista jest zagadką.
       // Mówimy więc, czego brakuje, a nie „nie stać cię".
-      wstep.textContent = maBajarza
-        ? `Opowieści w zapasie: ${opowiesci}.`
-        : "Opowieści robi bajarz. Bez jego chaty ta lista zostaje na papierze.";
+      podmien(
+        wstep,
+        maBajarza
+          ? `Opowieści w zapasie: ${opowiesci}.`
+          : `Opowieści snuje bajarz, a po trochu przybywa ich też w święta. W zapasie: ${opowiesci}.`,
+      );
 
       for (const [id, { guzik, stanik }] of guziki) {
         const def = dane.ulepszenia.find((u) => u.id === id)!;
@@ -74,14 +78,10 @@ export function utworzMenuUlepszen(
 
         guzik.disabled = juz || !stac;
         guzik.classList.toggle("wykupione", juz);
-        stanik.textContent = juz
-          ? ""
-          : stac
-            ? ""
-            : `brakuje ${def.koszt - opowiesci} opowieści`;
+        podmien(stanik, juz || stac ? "" : `brakuje opowieści: ${def.koszt - opowiesci}`);
 
         const znacznik = guzik.querySelector(".ile")!;
-        znacznik.textContent = juz ? "✓" : "";
+        podmien(znacznik, juz ? "✓" : "");
         znacznik.classList.toggle("zero", !juz);
       }
     },

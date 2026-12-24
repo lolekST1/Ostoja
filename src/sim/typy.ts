@@ -527,6 +527,43 @@ export interface Wyprawa {
   ladunek: Koszt;
 }
 
+/**
+ * Święto pory roku. Płaci się za nie jedzeniem, a dostaje na kilkanaście dni
+ * wyższe zadowolenie. Zasady w `swieta.ts`.
+ */
+export interface DefinicjaSwieta {
+  id: string;
+  nazwa: string;
+  pora: PoraRoku;
+  /** Okno decyzji w dniach tej pory roku, 0..23, z obu stron włącznie. */
+  odDnia: number;
+  doDnia: number;
+  jedzenieNaOsobe: number;
+  zadowolenie: number;
+  /** Opowieści, które zostają po wieczorze przy ogniu. */
+  opowiesci: number;
+  dniTrwania: number;
+  opis: string;
+  /** Zdanie na czas, gdy okno jeszcze się nie otworzyło albo już minęło. */
+  czeka: string;
+  poSwiecie: string;
+}
+
+/** Wóz osadników (`woz.ts`): ilu jedzie, co biorą i ile wozów wolno wysłać. */
+export interface StaleWozu {
+  ludzi: number;
+  deska: number;
+  jedzenie: number;
+  maksWozow: number;
+  /** Ilu ludzi musi zostać na miejscu. */
+  zostajeMin: number;
+}
+
+export interface Wyprawiony {
+  imie: string;
+  wiek: number;
+}
+
 export interface StaleZakonczen {
   /** Ilu mieszkańców na koniec to „osada ludna". */
   ludna: number;
@@ -552,6 +589,7 @@ export interface StaleGry {
   /** Ile kafelków dziennie idzie wyprawa. Ten sam krok co zwykłe chodzenie. */
   wyprawaKafelkowNaDzien: number;
   zakonczenia: StaleZakonczen;
+  woz: StaleWozu;
   zadowolenie: StaleZadowolenia;
   domowik: StaleDomowika;
   /** Ilu ludzi schodzi z produkcji na jeden plac budowy. */
@@ -628,6 +666,11 @@ export interface StanGry {
   /** Wyprawy w drodze. Puste, gdy nikt nigdzie nie poszedł. */
   wyprawy: Wyprawa[];
 
+  /** Ostatnio urządzone święto. Starszych pamiętać nie trzeba (`swieta.ts`). */
+  swieto: { id: string; rok: number; dzien: number } | null;
+  /** Kto pojechał wozem do następnego miejsca krainy (`woz.ts`). */
+  wyprawieni: Wyprawiony[];
+
   /** Odblokowane wpisy Kodeksu. */
   kodeks: string[];
 
@@ -659,4 +702,4 @@ export interface StanGry {
   ziarnoMapy?: number;
 }
 
-export const WERSJA_ZAPISU = 7;
+export const WERSJA_ZAPISU = 8;

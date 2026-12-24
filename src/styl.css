@@ -1,0 +1,1159 @@
+/* Ostoja: pergamin i drewno nad mapą na całe okno. */
+
+:root {
+  color-scheme: light;
+  --pergamin: #f6e9c9;
+  --pergamin-ciemny: #e9d4a4;
+  --atrament: #3a2517;
+  --atrament-slaby: #75573b;
+  --drewno: #4a2f1d;
+  --drewno-ciemne: #2c1b12;
+  --drewno-jasne: #6d4729;
+  --zloto: #e9b44c;
+  --zielen: #4d7a35;
+  --czerwien: #ad3a27;
+  --blekit: #3d7690;
+  --tytul: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --odstep: 10px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--atrament);
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #14201f;
+}
+
+#gra {
+  position: fixed;
+  inset: 0;
+}
+#gra canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#gra canvas:active {
+  cursor: grabbing;
+}
+#winieta {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgb(18 12 20 / 0.42));
+}
+
+.ikona {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  vertical-align: middle;
+}
+
+h2,
+h3 {
+  font-family: var(--tytul);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+p {
+  margin: 0 0 8px;
+}
+small,
+.drobne {
+  color: var(--atrament-slaby);
+  font-size: 12.5px;
+}
+.uwaga {
+  color: var(--czerwien);
+  font-weight: 600;
+}
+.dobrze {
+  color: var(--zielen);
+  font-weight: 600;
+}
+
+/* --- Guziki ------------------------------------------------------------- */
+
+button,
+summary {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--zloto);
+  outline-offset: 2px;
+}
+
+#panel .guziki button,
+#korki .zapasy button,
+.karta button,
+.samouczek-guziki button,
+.koniec-guziki button,
+.kodeks-naglowek button,
+#menu-gry > div button,
+#odloz {
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid #b08a52;
+  border-radius: 9px;
+  background: linear-gradient(#fff8e4, #ecd6a6);
+  box-shadow: 0 2px 0 #b08a52;
+  font-weight: 600;
+}
+#panel .guziki button:hover,
+.koniec-guziki button:hover,
+.samouczek-guziki button:hover,
+.kodeks-naglowek button:hover,
+#menu-gry > div button:hover {
+  background: linear-gradient(#fffdf4, #f4e2b8);
+}
+#panel .guziki button:active,
+.koniec-guziki button:active,
+.karta button:active,
+#korki .zapasy button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.karta .glowny,
+#korki .zapasy button,
+.koniec-guziki .glowny,
+.samouczek-guziki button:not(.pomin) {
+  border-color: #35571f;
+  background: linear-gradient(#6f9f49, #4d7a35);
+  box-shadow: 0 2px 0 #35571f;
+  color: #fffbe9;
+}
+.koniec-guziki .glowny:hover,
+.samouczek-guziki button:not(.pomin):hover,
+.karta .glowny:hover:not(:disabled) {
+  background: linear-gradient(#7eb054, #56873c);
+}
+.karta .glowny:disabled,
+#korki .zapasy button:disabled {
+  border-color: #b9a27a;
+  background: #dccba4;
+  box-shadow: none;
+  color: var(--atrament-slaby);
+}
+#panel .guziki .ostrzega {
+  border-color: #7c2316;
+  background: var(--czerwien);
+  box-shadow: 0 2px 0 #7c2316;
+  color: #fff6e4;
+}
+
+/* Kropka: tu czeka decyzja, którą da się podjąć teraz. */
+.wola {
+  position: relative;
+}
+.wola::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--drewno-ciemne);
+  border-radius: 50%;
+  background: #ffcf4d;
+}
+
+/* --- Góra --------------------------------------------------------------- */
+
+#gora {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 10px 6px;
+  background: linear-gradient(#5d3c25, #3e2718 88%, #2c1b12);
+  border-bottom: 2px solid #1e120b;
+  box-shadow: 0 3px 14px rgb(20 10 5 / 0.45), inset 0 1px 0 rgb(255 220 160 / 0.22);
+  color: #fdeecb;
+}
+#pasek {
+  display: flex;
+  align-items: center;
+  gap: 4px 11px;
+  min-width: 0;
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+#pasek > span,
+.surowiec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#pasek small {
+  display: block;
+  color: #d3b68b;
+  font-size: 11.5px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+#pasek b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+#pasek .czas .ikona {
+  width: 34px;
+  height: 34px;
+}
+#pasek .czas b {
+  font-family: var(--tytul);
+  font-size: 18px;
+}
+#pasek .czas > span {
+  min-width: 82px;
+}
+#pasek .osadnik b {
+  font-size: 13.5px;
+}
+#pasek .osadnik small {
+  color: #a8d48a;
+}
+#pasek .osadnik.czeka small {
+  color: #f6c66a;
+}
+#pasek .surowce {
+  gap: 4px 9px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-left: 11px;
+  border-left: 1px solid rgb(255 220 160 / 0.2);
+}
+.surowiec {
+  flex: none;
+}
+.surowiec.pelny b {
+  color: #ff9d7c;
+}
+.surowiec.magazyn {
+  opacity: 0.75;
+}
+
+#sterowanie {
+  display: flex;
+  gap: 2px;
+}
+#sterowanie > button,
+#menu-gry summary {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #ecd2a2;
+  font-size: 11.5px;
+  list-style: none;
+  white-space: nowrap;
+}
+#menu-gry summary::-webkit-details-marker {
+  display: none;
+}
+#sterowanie > button:hover,
+#menu-gry summary:hover,
+#menu-gry[open] summary {
+  background: rgb(255 220 160 / 0.14);
+}
+#menu-gry > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 10px;
+  display: grid;
+  gap: 8px;
+  width: 260px;
+  padding: 12px;
+  color: var(--atrament);
+}
+
+#predkosc {
+  position: fixed;
+  z-index: 2;
+  top: 72px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(#5d3c25, #3a2416);
+  box-shadow: 0 3px 12px rgb(20 10 5 / 0.45), inset 0 1px 0 rgb(255 220 160 / 0.25);
+}
+#predkosc button {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #ecd2a2;
+  font-weight: 600;
+}
+#predkosc button:hover {
+  background: rgb(255 220 160 / 0.14);
+}
+#predkosc button.wlaczony {
+  background: linear-gradient(#ffd778, #e0a03a);
+  color: var(--drewno-ciemne);
+}
+
+/* --- Pergaminowe panele ------------------------------------------------- */
+
+#panel,
+#korki,
+#tresc-zakladek,
+#samouczek,
+#menu-gry > div,
+.koniec-srodek,
+.kodeks-srodek {
+  background: linear-gradient(170deg, #fbf1d7, var(--pergamin) 45%, #edd9ac);
+  border: 1px solid #a88150;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgb(20 10 5 / 0.38), inset 0 0 0 3px rgb(255 252 236 / 0.55);
+  scrollbar-width: thin;
+  scrollbar-color: #b7925c transparent;
+}
+#panel h2,
+#tresc-zakladek h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+#bok {
+  position: fixed;
+  z-index: 2;
+  top: 72px;
+  right: var(--odstep);
+  bottom: var(--odstep);
+  width: 312px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+#bok > * {
+  pointer-events: auto;
+}
+#zakladki {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: linear-gradient(#5d3c25, #3a2416);
+  box-shadow: 0 3px 12px rgb(20 10 5 / 0.4), inset 0 1px 0 rgb(255 220 160 / 0.25);
+}
+#zakladki button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-height: 50px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #ecd2a2;
+  font-size: 12px;
+}
+#zakladki button:hover {
+  background: rgb(255 220 160 / 0.14);
+}
+#zakladki button[aria-selected="true"] {
+  background: var(--pergamin);
+  color: var(--atrament);
+  font-weight: 600;
+}
+#tresc-zakladek {
+  flex: 0 1 auto;
+  min-height: 150px;
+  overflow-y: auto;
+  padding: 14px;
+}
+#bok.zwiniety #tresc-zakladek {
+  display: none;
+}
+
+#panel {
+  position: relative;
+  display: none;
+  flex: none;
+  max-height: 52%;
+  overflow-y: auto;
+  padding: 14px;
+}
+#panel.widoczny {
+  display: block;
+}
+#panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 34px;
+}
+#panel .miniatura {
+  width: 52px;
+  height: 52px;
+}
+#panel p {
+  margin-bottom: 6px;
+}
+#panel .zamknij {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--atrament-slaby);
+  font-size: 24px;
+  line-height: 1;
+}
+#panel .guziki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#panel .guziki:not(:empty) {
+  margin: 10px 0 3px;
+}
+.receptura {
+  font-weight: 600;
+}
+.postep {
+  height: 12px;
+  margin: 2px 0 8px;
+  border-radius: 99px;
+  background: #cbb283;
+  overflow: hidden;
+}
+.postep i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#ffd778, #dd9a34);
+}
+
+.lista-budowy {
+  display: grid;
+  gap: 8px;
+}
+.budynek {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid #c9a870;
+  border-radius: 10px;
+  background: rgb(255 253 242 / 0.62);
+  text-align: left;
+}
+.budynek:has(.miniatura) {
+  grid-template-columns: 66px 1fr;
+  column-gap: 10px;
+}
+.budynek .miniatura {
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 66px;
+  height: 66px;
+}
+.budynek:hover:not(:disabled) {
+  border-color: #8d6a35;
+  background: #fffdf2;
+}
+.budynek.wybrany {
+  border-color: var(--zielen);
+  background: #e6efc9;
+  box-shadow: 0 0 0 2px var(--zielen);
+}
+.budynek .naglowek {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.budynek .nazwa {
+  font-family: var(--tytul);
+  font-size: 16px;
+  font-weight: 700;
+}
+.budynek .ile {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: #d9bf8a;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Zero zostaje widoczne: brak budynku jest tu równie ważną informacją. */
+.budynek .ile.zero {
+  opacity: 0.45;
+}
+.budynek .ile.zero:empty {
+  display: none;
+}
+.budynek .ile.w-budowie {
+  background: #f3c65f;
+}
+.koszt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-weight: 600;
+}
+.koszt .ikona {
+  width: 20px;
+  height: 20px;
+}
+.budynek .po-co {
+  color: var(--atrament-slaby);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.budynek .brak {
+  color: var(--czerwien);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.budynek .brak:empty {
+  display: none;
+}
+.budynek:disabled {
+  background: none;
+}
+.budynek:disabled .miniatura {
+  opacity: 0.6;
+}
+/* Zamknięty stopniem wygląda inaczej niż „nie stać”: to nie brak surowca,
+   tylko „jeszcze nie teraz”. */
+.budynek.zamkniety {
+  border-style: dashed;
+}
+.budynek.zamkniety .miniatura {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+.budynek.zamkniety .brak {
+  color: var(--atrament-slaby);
+}
+.budynek.wykupione {
+  border-color: var(--zielen);
+  background: #e6efc9;
+}
+.budynek.wykupione .ile {
+  background: var(--zielen);
+  color: #fffbe9;
+}
+
+.karta {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #c9a870;
+  border-radius: 10px;
+  background: rgb(255 253 242 / 0.62);
+}
+.karta.swieto {
+  margin: 0 0 12px;
+}
+.karta.trwa {
+  border-color: #d98c2b;
+  background: #fff0c4;
+}
+.karta h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.karta p:last-child {
+  margin: 8px 0 0;
+}
+.karta .koszt {
+  margin: 0 0 8px;
+}
+.wpis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wpis small {
+  display: block;
+}
+.w-drodze h3 {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
+.wyprawa {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #dbe7e4;
+}
+
+/* --- Lewa: gdzie się korkuje -------------------------------------------- */
+
+#lewy {
+  position: fixed;
+  z-index: 2;
+  top: 72px;
+  left: var(--odstep);
+  max-height: calc(100dvh - 72px - var(--odstep));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+#przelacz-korki {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 18px 4px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(#5d3c25, #3a2416);
+  box-shadow: 0 3px 12px rgb(20 10 5 / 0.4), inset 0 1px 0 rgb(255 220 160 / 0.25);
+  color: #fdeecb;
+  font-family: var(--tytul);
+  font-size: 16px;
+  font-weight: 700;
+}
+#korki {
+  width: 300px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+}
+#lewy.zwiniety #korki {
+  display: none;
+}
+#korki summary {
+  margin: 8px 0 6px;
+  font-family: var(--tytul);
+  font-size: 17px;
+  font-weight: 700;
+}
+.zapasy {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #d5e4e6;
+}
+.zapasy.pilne {
+  background: #f6cdb4;
+}
+.zapasy.zrobione {
+  background: #dce9bd;
+}
+#korki .osadnik {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #dce9bd;
+}
+#korki .osadnik.czeka {
+  background: #fbe0a0;
+}
+ul.korki {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+ul.korki li:not(:has(button)),
+ul.korki button {
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(120 85 45 / 0.12);
+  text-align: left;
+}
+ul.korki .pilne {
+  background: #f6cdb4;
+}
+ul.korki .wazne {
+  background: #fbe0a0;
+}
+ul.korki button:hover {
+  box-shadow: inset 0 0 0 1px #a8773a;
+}
+table.bilans {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.bilans th {
+  padding: 2px 0 2px 6px;
+  color: var(--atrament-slaby);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: right;
+}
+table.bilans td {
+  padding: 3px 0 3px 6px;
+  border-top: 1px solid rgb(120 85 45 / 0.22);
+  text-align: right;
+}
+table.bilans td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+table.bilans td small {
+  display: block;
+  font-size: 11.5px;
+}
+table.bilans .ikona {
+  width: 20px;
+  height: 20px;
+}
+table.bilans .spada {
+  color: var(--czerwien);
+  font-weight: 700;
+}
+table.bilans .rosnie {
+  color: #3d6b24;
+  font-weight: 700;
+}
+
+/* --- Dół: wiadomości i samouczek ---------------------------------------- */
+
+#dol {
+  position: fixed;
+  z-index: 2;
+  bottom: 14px;
+  left: 50%;
+  translate: -50%;
+  width: min(560px, calc(100vw - 660px));
+  min-width: 340px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+#dol > * {
+  pointer-events: auto;
+}
+#podpowiedz {
+  padding: 9px 18px;
+  border-radius: 14px;
+  background: rgb(44 27 18 / 0.92);
+  box-shadow: 0 4px 16px rgb(20 10 5 / 0.4);
+  color: #fdeecb;
+  text-align: center;
+  text-wrap: pretty;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+  pointer-events: none;
+}
+#podpowiedz.widoczna {
+  opacity: 1;
+  visibility: visible;
+}
+#samouczek {
+  display: none;
+  width: 100%;
+  padding: 14px 18px;
+}
+#samouczek.widoczny {
+  display: block;
+}
+.samouczek-naglowek {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.samouczek-naglowek h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.licznik {
+  color: var(--atrament-slaby);
+  font-size: 12.5px;
+}
+#samouczek .wskazowka {
+  color: var(--atrament-slaby);
+}
+.samouczek-guziki {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.samouczek-guziki .czekam {
+  color: var(--zielen);
+  font-weight: 600;
+}
+.samouczek-guziki .pomin {
+  flex: none;
+  margin-left: auto;
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--atrament-slaby);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+/* --- Ekrany na całe okno ------------------------------------------------ */
+
+#kodeks,
+#koniec,
+#kraina {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  padding: 24px 16px;
+  background: rgb(18 14 20 / 0.72);
+}
+#koniec {
+  z-index: 20;
+}
+#kraina {
+  z-index: 21;
+}
+#kodeks.widoczny,
+#koniec.widoczny,
+#kraina.widoczny {
+  display: grid;
+}
+.koniec-srodek,
+.kodeks-srodek {
+  position: relative;
+  width: min(680px, 100%);
+  margin: auto;
+  padding: 28px 34px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.koniec-naglowek h2,
+.kodeks-naglowek h2 {
+  margin: 0;
+  font-size: 32px;
+}
+.koniec-naglowek {
+  margin-bottom: 14px;
+}
+.brama {
+  position: absolute;
+  bottom: -4px;
+  height: 300px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgb(10 5 5 / 0.5));
+}
+.brama.lewe {
+  right: calc(100% - 34px);
+}
+.brama.prawe {
+  left: calc(100% - 34px);
+}
+.droga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.droga li {
+  position: relative;
+  color: var(--atrament-slaby);
+}
+.droga li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 14px;
+  border-top: 2px dotted #a8773a;
+}
+.droga .teraz {
+  color: var(--czerwien);
+  font-weight: 700;
+}
+.duch-mowi {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #dfe8c2;
+  font-family: var(--tytul);
+  font-size: 17px;
+  font-style: italic;
+}
+.bagaz {
+  margin: 12px 0;
+  padding-left: 20px;
+  color: var(--atrament-slaby);
+}
+.czekaja,
+.pozegnanie {
+  margin: 14px 0;
+  font-weight: 600;
+}
+.koniec-guziki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+#kraina .koniec-guziki button {
+  border-color: #35571f;
+  background: linear-gradient(#6f9f49, #4d7a35);
+  box-shadow: 0 3px 0 #35571f;
+  color: #fffbe9;
+  font-size: 17px;
+  padding: 10px 30px;
+}
+.bory {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin: 18px 0;
+}
+.bory figure {
+  margin: 0;
+  text-align: center;
+  font-size: 13.5px;
+}
+.bory canvas {
+  display: block;
+  width: 200px;
+  border: 4px solid #8d6a40;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+.bory figcaption {
+  margin-top: 6px;
+}
+ul.zakonczenia {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul.zakonczenia li {
+  padding: 10px 0;
+  border-top: 1px solid rgb(120 85 45 / 0.28);
+}
+ul.zakonczenia h3 {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+ul.zakonczenia p {
+  margin: 0;
+}
+ul.zakonczenia .niezdobyte {
+  color: var(--atrament-slaby);
+}
+ul.zakonczenia .zdobyte h3 {
+  color: #3d6b24;
+}
+
+.kodeks-naglowek {
+  position: sticky;
+  top: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 8px 0;
+  background: #fbf1d7;
+}
+.kodeks-wpis {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(120 85 45 / 0.28);
+}
+.kodeks-wpis h3 {
+  margin: 0;
+  font-size: 23px;
+}
+.kodeks-wpis .takze,
+.kodeks-wpis .gdzie {
+  color: var(--atrament-slaby);
+  font-size: 14px;
+}
+.kodeks-wpis .w-grze {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: rgb(120 85 45 / 0.12);
+}
+.kodeks-wpis .przymierze {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #dfe8c2;
+}
+
+/* --- Mniejsze ekrany ---------------------------------------------------- */
+
+@media (max-width: 1240px) {
+  #pasek {
+    gap: 4px 12px;
+  }
+  #pasek .osadnik,
+  #pasek .surowiec small {
+    display: none;
+  }
+  #dol {
+    left: calc((100vw - 322px) / 2);
+    width: min(520px, calc(100vw - 350px));
+  }
+  #predkosc {
+    left: calc((100vw - 322px) / 2 + 90px);
+  }
+}
+
+/* Telefon i tablet w pionie: zakładki na dole, panele wysuwają się nad nie. */
+@media (max-width: 860px) {
+  #gora {
+    flex-wrap: wrap;
+    padding: 4px 8px;
+  }
+  #pasek {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+  #pasek .surowce {
+    flex-basis: 100%;
+    padding: 2px 0 0;
+    border: 0;
+  }
+  #sterowanie {
+    position: fixed;
+    top: 88px;
+    right: 8px;
+    padding: 3px;
+    border-radius: 12px;
+    background: linear-gradient(#5d3c25, #3a2416);
+  }
+  #sterowanie > button,
+  #menu-gry summary {
+    min-width: 44px;
+  }
+  #sterowanie > button span,
+  #menu-gry summary span {
+    display: none;
+  }
+  #menu-gry > div {
+    right: 0;
+  }
+  #predkosc {
+    top: auto;
+    bottom: 76px;
+    left: 50%;
+  }
+  #predkosc button {
+    min-height: 44px;
+  }
+  #lewy {
+    top: 88px;
+    left: 8px;
+    max-height: calc(100dvh - 260px);
+  }
+  #lewy.zwiniety #przelacz-korki span {
+    display: none;
+  }
+  #lewy.zwiniety #przelacz-korki {
+    padding: 4px 10px;
+  }
+  #korki {
+    width: min(340px, calc(100vw - 16px));
+  }
+  #bok {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 62dvh;
+  }
+  #zakladki {
+    order: 3;
+    flex: none;
+  }
+  #bok:not(.zwiniety) #panel {
+    display: none;
+  }
+  #panel {
+    margin-bottom: 52px;
+    max-height: 40dvh;
+  }
+  #dol {
+    bottom: 132px;
+    left: 50%;
+    width: calc(100vw - 16px);
+    min-width: 0;
+  }
+  /* Otwarta zakładka i zaznaczony budynek ważniejsze niż samouczek pod spodem. */
+  body:has(#panel.widoczny) #dol {
+    bottom: calc(40dvh + 140px);
+  }
+  body:has(#bok:not(.zwiniety)) #dol {
+    bottom: calc(62dvh + 16px);
+  }
+  body:has(#bok:not(.zwiniety)) #predkosc,
+  body:has(#bok:not(.zwiniety)) #samouczek,
+  body:has(#panel.widoczny) #samouczek {
+    display: none;
+  }
+  #pasek .surowiec small {
+    display: block;
+  }
+  .koniec-srodek,
+  .kodeks-srodek {
+    padding: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .brama {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

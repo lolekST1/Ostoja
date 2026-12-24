@@ -13,5 +13,9 @@ export default defineConfig({
   build: {
     outDir: "dist",
     target: "es2022",
+    // Phaser to 90% wagi gry i prawie nigdy się nie zmienia. W osobnym pliku
+    // zostaje w pamięci przeglądarki, a po aktualizacji pobiera się sama gra.
+    chunkSizeWarningLimit: 1600,
+    rollupOptions: { output: { manualChunks: { phaser: ["phaser"] } } },
   },
 });

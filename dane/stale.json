@@ -15,6 +15,13 @@
     "przymierza": 4,
     "zimyZZapasami": 5
   },
+  "woz": {
+    "ludzi": 4,
+    "deska": 30,
+    "jedzenie": 40,
+    "maksWozow": 2,
+    "zostajeMin": 20
+  },
   "zapasy": {
     "drewnoNaOsobe": 1,
     "jedzenieNaOsobe": 1,

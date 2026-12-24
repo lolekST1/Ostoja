@@ -9,6 +9,7 @@
 
 import type {
   DefinicjaBudynku,
+  DefinicjaSwieta,
   DefinicjaUlepszenia,
   IdUlepszenia,
   Koszt,
@@ -24,6 +25,7 @@ import type {
 export interface Dane {
   budynki: Record<TypBudynku, DefinicjaBudynku>;
   ulepszenia: DefinicjaUlepszenia[];
+  swieta: DefinicjaSwieta[];
   stale: StaleGry & {
     start: StartGry;
     moznikiPorRoku: Record<string, Record<string, number>>;

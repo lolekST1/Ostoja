@@ -1,0 +1,58 @@
+[
+  {
+    "id": "jare-gody",
+    "nazwa": "Jare Gody",
+    "pora": "wiosna",
+    "odDnia": 2,
+    "doDnia": 12,
+    "jedzenieNaOsobe": 0.25,
+    "zadowolenie": 15,
+    "opowiesci": 2,
+    "dniTrwania": 16,
+    "opis": "Zima odchodzi, więc dzieci malują jajka, a słomianą Marzannę żegna się nad wodą.",
+    "czeka": "Jare Gody obchodzi się na początku wiosny.",
+    "poSwiecie": "Marzanna popłynęła z nurtem, a z nią cała zima. Osada chodzi w dobrym humorze."
+  },
+  {
+    "id": "kupala",
+    "nazwa": "Kupała",
+    "pora": "lato",
+    "odDnia": 6,
+    "doDnia": 16,
+    "jedzenieNaOsobe": 0.25,
+    "zadowolenie": 15,
+    "opowiesci": 2,
+    "dniTrwania": 16,
+    "opis": "W najkrótszą noc roku pali się ogniska, a wianki ze świecami puszcza na wodę.",
+    "czeka": "Kupałę obchodzi się w najkrótszą noc, w środku lata.",
+    "poSwiecie": "Ogniska paliły się do świtu i nikomu nie chciało się spać. Osada chodzi w dobrym humorze."
+  },
+  {
+    "id": "dozynki",
+    "nazwa": "Dożynki",
+    "pora": "jesien",
+    "odDnia": 12,
+    "doDnia": 23,
+    "jedzenieNaOsobe": 0.25,
+    "zadowolenie": 15,
+    "opowiesci": 2,
+    "dniTrwania": 16,
+    "opis": "Z ostatnich kłosów plecie się wieniec i niesie go przez całą osadę.",
+    "czeka": "Dożynki obchodzi się pod koniec żniw, w drugiej połowie jesieni.",
+    "poSwiecie": "Wieniec z ostatnich kłosów wisi już nad drzwiami. Osada chodzi w dobrym humorze."
+  },
+  {
+    "id": "szczodre-gody",
+    "nazwa": "Szczodre Gody",
+    "pora": "zima",
+    "odDnia": 4,
+    "doDnia": 15,
+    "jedzenieNaOsobe": 0.25,
+    "zadowolenie": 15,
+    "opowiesci": 2,
+    "dniTrwania": 16,
+    "opis": "Po najdłuższej nocy słońce wraca, więc ogień pali się do rana, a kolędnicy chodzą od chaty do chaty.",
+    "czeka": "Szczodre Gody obchodzi się w środku zimy, po najdłuższej nocy.",
+    "poSwiecie": "Kolędnicy zajrzeli do każdej chaty, a dni robią się coraz dłuższe. Osada chodzi w dobrym humorze."
+  }
+]
